@@ -1,410 +1,176 @@
-<!DOCTYPE html>
-<html lang="kn">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- ============ EDIT: Page title ============ -->
-<title>Join Free Learning Community</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-.ring {
-  position: relative;
-  width: 100px;
-  height: 100px;
-  margin: 0 auto;
-}
-
-.ring-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;      /* clips the image into the circle */
-  border: 3px solid #ffffff; /* optional ring border, adjust color */
-}
-
-.profile {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;     /* crops image to fill circle without distortion */
-  object-position: center;
-  display: block;
-}
-
-.spark {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background: var(--accent);   /* theme accent color */
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 14px;
-  border: 2px solid #fff;
-}
-:root{
-  --primary:#2E7CF6;
-  --primary-deep:#1550B0;
-  --accent:#8B6CFF;
-  --ink:#F2F4FA;
-  --ink-soft:#A9B2C7;
-  --bg:#060812;
-  --card:rgba(15,19,34,.74);
-  --border:rgba(46,124,246,.30);
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{
-  min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;
-  padding:24px 16px 112px;color:var(--ink);font-family:'Inter',system-ui,sans-serif;
-  background:var(--bg);overflow-x:hidden;position:relative;
-}
-.aurora{position:fixed;inset:0;z-index:-2;background:var(--bg);}
-.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;animation:drift 16s ease-in-out infinite alternate;}
-.aurora .a1{width:320px;height:320px;background:var(--primary);top:-100px;left:-80px;}
-.aurora .a2{width:280px;height:280px;background:var(--accent);bottom:-110px;right:-90px;animation-delay:-6s;}
-@keyframes drift{0%{transform:translate(0,0) scale(1);}100%{transform:translate(25px,-30px) scale(1.1);}}
-
-.wrapper{width:100%;max-width:440px;position:relative;z-index:1;}
-.card{
-  background:var(--card);border:1px solid var(--border);border-radius:24px;
-  padding:clamp(26px,6vw,40px) clamp(20px,5vw,32px);
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  box-shadow:0 40px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
-  text-align:center;position:relative;overflow:hidden;
-}
-.card::before{
-  content:"";position:absolute;top:-2px;left:-2px;right:-2px;height:3px;
-  background:linear-gradient(90deg,transparent,var(--primary),var(--accent),transparent);opacity:.85;
-}
-
-.verify{color:var(--primary);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px;}
-.verify i{color:var(--accent);}
-
-.subline{margin-top:10px;font-size:12px;color:var(--ink-soft);letter-spacing:.03em;}
-
-/* ============ EDIT: Headline ============ */
-h3{
-  font-size:clamp(20px,5.4vw,25px);font-weight:800;font-family:'Space Grotesk',sans-serif;
-  background:linear-gradient(135deg,#fff,var(--primary) 55%,var(--accent));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  margin:16px 0;line-height:1.4;
-}
-
-.description{margin-bottom:22px;line-height:1.7;font-size:15px;color:var(--ink-soft);}
-
-/* ---- CTA button + loading/qualifying state ---- */
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;
-  border-radius:16px;text-decoration:none;color:#fff;font-size:15px;font-weight:800;
-  font-family:'Space Grotesk',sans-serif;
-  background:linear-gradient(135deg,var(--primary),var(--primary-deep) 55%,var(--accent));
-  box-shadow:0 14px 34px rgba(46,124,246,.35), inset 0 1px 0 rgba(255,255,255,.25);
-  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.18);
-  transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease;
-  cursor:pointer;
-}
-.btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(46,124,246,.5);}
-.btn.is-loading{opacity:.55;pointer-events:none;cursor:default;}
-.btn.is-loading .btn-label{opacity:0;}
-.btn-spinner{
-  display:none;position:absolute;width:20px;height:20px;border-radius:50%;
-  border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;
-}
-.btn.is-loading .btn-spinner{display:block;}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-.prep-note{margin-top:10px;font-size:12px;color:var(--ink-soft);min-height:16px;}
-
-.fallback-link{
-  display:none;margin-top:12px;font-size:12.5px;color:var(--accent);text-decoration:underline;
-}
-.fallback-link.show{display:inline-block;}
-
-.benefits{margin-top:24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
-  border-radius:16px;padding:6px 18px;text-align:left;}
-.benefits div{padding:12px 0;color:var(--ink-soft);font-size:13.5px;display:flex;align-items:center;gap:13px;
-  border-bottom:1px solid rgba(255,255,255,.05);}
-.benefits div:last-child{border-bottom:none;}
-.benefits i{font-size:15px;width:18px;text-align:center;color:var(--primary);}
-
-.disclaimer-wrap{margin-top:22px;text-align:center;}
-.credit{padding-top:12px;border-top:1px solid rgba(255,255,255,.08);}
-.credit p{font-weight:700;margin-bottom:8px;font-size:10.5px;color:var(--ink-soft);letter-spacing:.03em;}
-.credit a{display:inline-block;background:#229ED9;color:#fff;padding:7px 16px;border-radius:8px;
-  text-decoration:none;font-weight:600;font-size:12px;font-family:'Space Grotesk',sans-serif;}
-.disclaimer{margin-top:18px;font-size:10.5px;line-height:1.8;color:#7d8496;padding:0 6px;}
-
-/* FIX: sticky CTA ki CSS pehle missing thi is file mein, add ki gayi */
-.sticky-cta{
-  position:fixed;bottom:0;left:0;width:100%;z-index:999;
-  padding:14px 16px calc(14px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg, transparent, rgba(6,8,18,.92) 35%);
-  display:flex;justify-content:center;
-}
-.sticky-cta a{
-  position:relative;width:100%;max-width:440px;overflow:hidden;
-  background:linear-gradient(135deg,var(--primary),var(--primary-deep) 55%,var(--accent));
-  padding:16px 20px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;
-  text-decoration:none;color:#fff;font-weight:800;font-size:15px;font-family:'Space Grotesk',sans-serif;
-  box-shadow:0 14px 32px rgba(0,0,0,.5);animation:pulse 2.4s infinite;
-  border:1px solid rgba(255,255,255,.2);
-}
-@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.015);}}
-</style>
-
-<!-- ============================================================
-     META PIXEL
-     ============================================================ -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1020676254124048'); /* <-- EDIT */
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1020676254124048&ev=PageView&noscript=1"/></noscript>
-</head>
-<body>
-
-<div class="aurora"><span class="a1"></span><span class="a2"></span></div>
-
-<div class="wrapper">
-  <div class="card">
-    <div class="verify"><i class="fas fa-check-circle"></i>Community of Standard Practice</div>
-
-
-    <div class="hero">
-    <div class="ring">
-      <div class="ring-inner">
-        <img src="mm.jpg" alt="Mehta is Back" class="profile">
-      </div>
-      <div class="spark"><i class="fas fa-arrow-trend-up"></i></div>
-    </div>
-        <div class="subline">Strategic · Systematic · Trusted Education</div>
-  </div>
-
-    <!-- ============ EDIT: Headline & description ============ -->
-    <h3>Learn with Mehta <br> *(Mehta is Back)</h3>
-    <p class="description">This is a strategic and systematic training method certified by experts—leaving absolutely no room for doubt regarding the results. </p>
-
-    <button class="btn" id="telegramBtn" onclick="trackAndRedirect(event)">
-      <span class="btn-label"><i class="fab fa-telegram" style="font-size:18px;"></i> JOIN FREE LEARNING COMMUNITY <i class="fas fa-arrow-right"></i></span>
-      <span class="btn-spinner"></span>
-    </button>
-    <div class="prep-note" id="prepNote">Preparing access…</div>
-    <a href="#" class="fallback-link" id="fallbackLink">Not Redirect? Tap here !</a>
-
-    <div class="benefits">
-      <div><i class="fas fa-chart-line"></i> <span>Daily live sessions and updates</span></div>
-      <div><i class="fas fa-book-open"></i> <span>Expert-led training modules</span></div>
-      <div><i class="fas fa-bullseye"></i> <span>Personalized learning paths</span></div>
-      <div><i class="fas fa-users"></i> <span>24/7 Community Support and Networking</span></div>
-    </div>
-  </div>
-
-  <div class="disclaimer-wrap">
-    <div class="credit">
-      <p>Advertised by : *SRS Marketing Agency</p>
-      <a href="https://t.me/srsagency" target="_blank">📩 Visit @ SRS Marketing</a>
-    </div>
-    <!-- ============ EDIT: Disclaimer text (niche-specific) ============ -->
-    <div class="disclaimer"><strong>Disclaimer:</strong> This advertisement is for educational and informational purposes only. No financial advice is provided. Please exercise caution and do your own research.</div>
-  </div>
-</div>
-
-<!-- FIX: sticky bottom CTA missing thi is file mein — script isko dhoondh
-     raha tha (getElementById('stickyTelegramBtn')) lekin element hi nahi tha,
-     isliye "Cannot read properties of null" crash ho raha tha -->
-<div class="sticky-cta">
-  <a href="https://t.me/+gx3TXcU5uS40NDYx" id="stickyTelegramBtn" onclick="trackAndRedirect(event)">
-    <i class="fab fa-telegram" style="font-size:18px;"></i>
-    <span>JOIN FREE LEARNING COMMUNITY</span>
-  </a>
-</div>
+  <MEHTA charset="utf-8">
+  <MEHTA name="viewport" content="width=device-width,initial-scale=1">
+  <MEHTA name="theme-color" content="#07110f">
+  <title>MEHTA is BACK Learning HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+ <style>
+:root{--bg:#f3ef04;--card:#ccf70d;--line:rgba(255,255,255,.11);--amber:#ffba61;--coral:#ff7869;--violet:#9c7cff;--text:#fffaf2;--muted:#b6a9c3}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:18px;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 12% 12%,rgba(255,120,105,.18),transparent 32%),radial-gradient(circle at 88% 88%,rgba(156,124,255,.22),transparent 35%),var(--bg);overflow-x:hidden}body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(rgba(255,255,255,.24) .7px,transparent .7px);background-size:18px 18px}a{text-decoration:none;color:inherit}.page{width:min(880px,100%);position:relative;z-index:1}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 5px}.brand{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:900;letter-spacing:.5px}.brand-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,var(--coral),var(--amber));color:#261329;font-size:16px}.brand-icon img{width:100%;height:100%;object-fit:cover;display:block}.top-link{display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid rgba(255,186,97,.3);border-radius:9px;color:#ffd79c;font-size:10px;font-weight:800}.tg{width:15px;height:15px;fill:currentColor}.card{display:grid;grid-template-columns:.92fr 1.08fr;min-height:560px;border:1px solid var(--line);border-radius:24px;background:rgba(33,23,44,.92);box-shadow:0 35px 90px rgba(0,0,0,.48);overflow:hidden;backdrop-filter:blur(14px)}.intro{display:flex;flex-direction:column;justify-content:center;padding:38px;background:linear-gradient(160deg,rgba(255,120,105,.1),rgba(156,124,255,.06));border-right:1px solid var(--line)}.pill{display:inline-flex;align-items:center;align-self:flex-start;gap:7px;padding:6px 9px;border-radius:999px;background:rgba(255,186,97,.1);color:#ffd18d;font-size:9px;font-weight:850;letter-spacing:1px;text-transform:uppercase}.pill i{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}.avatar{display:grid;place-items:center;width:82px;height:82px;margin:24px 0 19px;border:2px solid var(--amber);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#3e2751,#23172f);box-shadow:8px 8px 0 rgba(255,120,105,.18);font-size:37px;font-weight:950;color:var(--amber)}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.tagline{color:var(--violet);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}h1{margin:8px 0 13px;font-size:clamp(34px,5vw,52px);line-height:.95;letter-spacing:-2.5px}h1 span{display:block;color:var(--amber)}.intro p{color:var(--muted);font-size:12px;line-height:1.72}.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.trust span{padding:6px 8px;border:1px solid var(--line);border-radius:7px;color:#cdbed8;font-size:8px}.action{display:flex;flex-direction:column;justify-content:center;padding:34px}.action-head{margin-bottom:17px}.action-head small{color:var(--coral);font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.action-head h2{margin-top:5px;font-size:20px}.cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:13px;border-radius:12px;background:linear-gradient(110deg,var(--coral),#ed636f 48%,var(--violet));color:#fff;font-size:13px;font-weight:900;box-shadow:0 14px 32px rgba(255,120,105,.23);transition:transform .18s,filter .18s}.cta:hover{transform:translateY(-2px);filter:brightness(1.08)}.cta:active{transform:scale(.98)}.micro{text-align:center;margin:7px 0 16px;color:#766c82;font-size:8px}.list{display:grid;gap:7px}.item{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025)}.icon{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:rgba(255,186,97,.09);color:var(--amber);font-size:16px}.item h3{font-size:11px}.item p{margin-top:2px;color:#887c94;font-size:8px}.foot{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:11px 5px 0;color:#71647d;font-size:8px}.agency{color:#d6a967;font-weight:800}@media(max-width:650px){body{display:block;padding:12px}.page{margin:auto}.top{margin-bottom:9px}.card{display:block;min-height:0}.intro{padding:23px 20px 19px;border-right:0;border-bottom:1px solid var(--line);text-align:center;align-items:center}.pill{align-self:center}.avatar{width:68px;height:68px;margin:15px 0 13px;border-radius:18px;font-size:30px}h1{font-size:36px;margin:6px 0 9px}.intro p{font-size:10px;line-height:1.55;max-width:420px}.trust{justify-content:center;margin-top:12px}.action{padding:19px 16px}.action-head{text-align:center;margin-bottom:12px}.action-head h2{font-size:17px}.cta{min-height:49px}.micro{margin-bottom:12px}.item{padding:8px}.item p{display:none}.foot{display:block;text-align:center;line-height:1.6;padding-bottom:4px}.agency{display:block;margin-bottom:3px}}@media(max-width:370px){body{padding:8px}.top-link span{display:none}.top-link{width:34px;height:34px;padding:0;justify-content:center}.intro{padding:18px 14px 15px}.avatar{width:58px;height:58px;margin:11px 0;font-size:25px}h1{font-size:31px}.action{padding:15px 12px}.item{grid-template-columns:32px 1fr}.icon{width:32px;height:32px}}@media(prefers-reduced-motion:reduce){.cta{transition:none}}
+</style></head><body><div class="page"><header class="top"><a class="brand" href="#"><span class="brand-icon"><img src="mb-logo.jpg" alt="Mehta is Back logo"></span>MEHTA is BACK</a><a class="top-link telegram-join" href="https://t.me/+gx3TXcU5uS40NDYx" aria-label="Join on Telegram"><svg class="tg" viewBox="0 0 24 24"><path d="M21.8 3.2 18.5 20c-.25 1.18-.91 1.47-1.85.92l-5.02-3.7-2.42 2.33c-.27.27-.49.49-1 .49l.36-5.12 9.31-8.41c.4-.36-.09-.56-.63-.2L5.75 13.55.8 12c-1.08-.34-1.1-1.08.22-1.6L20.4 2.93c.9-.33 1.69.2 1.4 1.27Z"/></svg><span>Telegram</span></a></header><main class="card"><section class="intro"><div class="pill"><i></i> Free learning community</div><div class="avatar"><img src="mb-logo.jpg" alt="Mehta is Back"></div><div class="tagline">Strategic · Practical · Trusted</div><h1>MEHTA is BACK<span>Learning HUB</span></h1><p>A focused learning community offering clear guidance, practical modules and regular support for consistent growth.</p><div class="trust"><span>✓ Beginner friendly</span><span>✓ Expert guidance</span><span>✓ Free access</span></div></section><section class="action"><div class="action-head"><small>Everything in one place</small><h2>Start learning with the community</h2></div><a class="cta telegram-join" href="https://t.me/+gx3TXcU5uS40NDYx"><svg class="tg" viewBox="0 0 24 24"><path d="M21.8 3.2 18.5 20c-.25 1.18-.91 1.47-1.85.92l-5.02-3.7-2.42 2.33c-.27.27-.49.49-1 .49l.36-5.12 9.31-8.41c.4-.36-.09-.56-.63-.2L5.75 13.55.8 12c-1.08-.34-1.1-1.08.22-1.6L20.4 2.93c.9-.33 1.69.2 1.4 1.27Z"/></svg> JOIN FREE LEARNING HUB</a><div class="micro">Instant access · No joining fee</div><div class="list"><div class="item"><span class="icon">↗</span><div><h3>Regular live sessions and updates</h3><p>Stay active with timely learning guidance.</p></div></div><div class="item"><span class="icon">▦</span><div><h3>Expert-led practical modules</h3><p>Structured lessons in a clear format.</p></div></div><div class="item"><span class="icon">◎</span><div><h3>Personalized learning direction</h3><p>A focused path designed for growth.</p></div></div><div class="item"><span class="icon">♙</span><div><h3>Community support and networking</h3><p>Learn alongside motivated members.</p></div></div></div></section></main><footer class="foot"><a class="agency" href="https://t.me/srsagency" target="_blank" rel="noopener">Advertised by SRS Marketing Agency</a><span>Educational information only. No financial or investment advice.</span></footer></div>
 
 <script>
-(function () {
-  /* ================================================================
-     CONFIG — sirf ye values edit karo
-     ================================================================ */
-  const CONFIG = {
-    TELEGRAM_LINK: "https://t.me/+gx3TXcU5uS40NDYx",   // <-- EDIT: https://t.me/+xxxx format
-    ENABLE_COUNTDOWN: true,
-    COUNTDOWN_SECONDS: 10,
-    MIN_DWELL_MS: 1500,
-    REQUIRE_INTERACTION: true,
-    BOT_CHECK_ENABLED: true,
+  (() => {
+    'use strict';
 
-    // NAYA in v2: pixel beacon ko complete hone ka time (ms).
-    // 150-300 ke beech safe hai — user ko delay feel nahi hoga,
-    // lekin Meta Pixel ka network request cancel hone se bach jaata hai.
-    PIXEL_FLUSH_DELAY_MS: 200,
-  };
 
-  /* ----------------------------------------------------------------
-     1) ENGAGEMENT SIGNALS — same as v1
-     ---------------------------------------------------------------- */
-  const pageLoadTime = Date.now();
-  let hasScrolled = false;
-  let hasMouseMoved = false;
-  window.addEventListener('scroll', () => { hasScrolled = true; }, { once: true });
-  document.addEventListener('mousemove', () => { hasMouseMoved = true; }, { once: true });
-  document.addEventListener('touchstart', () => { hasMouseMoved = true; }, { once: true });
-
-  function isLikelyRealUser() {
-    const timeOnPage = Date.now() - pageLoadTime;
-    if (timeOnPage < CONFIG.MIN_DWELL_MS) return false;
-    if (CONFIG.REQUIRE_INTERACTION && !hasScrolled && !hasMouseMoved) return false;
-    return true;
-  }
-
-  function isProbablyBot() {
-    if (!CONFIG.BOT_CHECK_ENABLED) return false;
-    if (navigator.webdriver) return true;
-    if (/bot|crawl|spider|slurp|headless/i.test(navigator.userAgent)) return true;
-    return false;
-  }
-
-  /* ----------------------------------------------------------------
-     2) TRACK + REDIRECT — v2: pixel ko fire hone ka time dete hain
-     redirect se pehle. Fallback link turant visible karte hain taaki
-     agar redirect block ho (in-app browser), user manually tap kar sake.
-     ---------------------------------------------------------------- */
-  let fired = false;
-  let redirected = false;
-
-  function doRedirect() {
-    if (redirected) return;
-    redirected = true;
-    window.location.href = CONFIG.TELEGRAM_LINK;
-  }
-
-  function showFallback() {
-    const fallback = document.getElementById('fallbackLink');
-    if (fallback) {
-      fallback.href = CONFIG.TELEGRAM_LINK;
-      fallback.style.display = ''; // turant visible, koi 1.2s wait nahi
-      fallback.classList.add('show');
-    }
-  }
-
-  window.trackAndRedirect = function (event) {
-    if (event && typeof event.preventDefault === 'function') {
-      event.preventDefault();
-    }
-
-    if (fired) {
-      doRedirect();
-      return;
-    }
-    fired = true;
-
-    // Fallback turant ready + visible — safety net agar redirect fail ho
-    showFallback();
-
-    if (isProbablyBot()) {
-      doRedirect();
-      return;
-    }
-
-    const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-    let pixelFired = false;
-
-    if (typeof fbq !== 'undefined') {
-      if (isLikelyRealUser()) {
-        fbq('track', 'Lead', {
-          content_name: 'Telegram Community',
-          button_click: true,
-        }, { eventID: eventId });
-      } else {
-        fbq('trackCustom', 'LowQualityClick', { eventID: eventId });
-      }
-      pixelFired = true;
-    }
-
-    // Safety net: agar page hide/unload ho raha hai jaldi (user ne
-    // app switch kiya ya browser navigate kar diya beforehand),
-    // ye listener ek aakhri chance deta hai. Real fbq calls already
-    // apna transport khud handle karte hain, ye sirf extra insurance hai.
-    if (pixelFired) {
-      const flushSafety = () => { /* no-op safety hook, kept for future CAPI beacon if needed */ };
-      document.addEventListener('visibilitychange', flushSafety, { once: true });
-      window.addEventListener('pagehide', flushSafety, { once: true });
-    }
-
-    // MAIN FIX: turant redirect NAHI, chhota sa flush window dete hain
-    // taaki Pixel ka network request cancel na ho. Itna kam hai (200ms)
-    // ki user ko lagega instant hi hua.
-    setTimeout(doRedirect, pixelFired ? CONFIG.PIXEL_FLUSH_DELAY_MS : 0);
-  };
-
-  /* ----------------------------------------------------------------
-     3) AUTO-WIRE ALL TELEGRAM BUTTONS — same as v1
-     ---------------------------------------------------------------- */
-  document.addEventListener('DOMContentLoaded', wireAllButtons);
-  if (document.readyState === 'interactive' || document.readyState === 'complete') {
-    wireAllButtons();
-  }
-
-  function wireAllButtons() {
-    const selectors = [
-      '[data-telegram-btn]',
-      '.telegram-btn',
-      '#telegramBtn',
-      '#stickyTelegramBtn',
-      '#fallbackLink',
-      '[id^="telegramBtn"]',
-    ];
-    const buttons = document.querySelectorAll(selectors.join(','));
-    buttons.forEach((el) => {
-      el.addEventListener('click', window.trackAndRedirect);
+    const CONFIG = Object.freeze({
+      pixelId: '1020676254124048',
+      telegramUrl: 'https://t.me/+gx3TXcU5uS40NDYx',
+      minimumClickTimeMs: 1000,
+      trackedRedirectDelayMs: 700,
+      fastRedirectDelayMs: 50,
+      leadSessionKey: 'MEHTA_hub_lead_sent'
     });
 
-    setupCountdown();
-  }
+    const pageOpenedAt = Date.now();
 
-  /* ----------------------------------------------------------------
-     4) COUNTDOWN (optional, auto-redirect without click) — same as v1
-     ---------------------------------------------------------------- */
-  function setupCountdown() {
-    if (!CONFIG.ENABLE_COUNTDOWN) return;
+    let leadTracked = false;
+    let navigationStarted = false;
 
-    const counter =
-      document.getElementById('countdown') ||
-      document.getElementById('countTxt') ||
-      document.getElementById('count');
+   
+    function loadMEHTAPixel() {
+      const pixelGuardKey =
+        `__threePointPixelInitialized_${CONFIG.pixelId}`;
 
-    let time = CONFIG.COUNTDOWN_SECONDS;
-    if (counter) counter.textContent = time;
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
 
-    const timer = setInterval(() => {
-      time--;
-      if (counter) counter.textContent = time;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
 
-      if (time <= 0) {
-        clearInterval(timer);
-        if (fired) return;
+        if (!f._fbq) f._fbq = n;
 
-        showFallback();
-        doRedirect();
+        n.push = n;
+        n.loaded = true;
+        n.version = '2.0';
+        n.queue = [];
+
+        t = b.createElement(e);
+        t.async = true;
+        t.src = v;
+
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      }(
+        window,
+        document,
+        'script',
+        'https://connect.facebook.net/en_US/fbevents.js'
+      );
+
+      if (window[pixelGuardKey]) return;
+
+      let pixelAlreadyRegistered = false;
+
+      try {
+        if (typeof fbq.getState === 'function') {
+          const pixelState = fbq.getState();
+
+          pixelAlreadyRegistered = pixelState.pixels.some((pixel) =>
+            String(pixel.id) === String(CONFIG.pixelId)
+          );
+        }
+      } catch (error) {
+        pixelAlreadyRegistered = false;
       }
-    }, 1000);
-  }
-})();
-</script>
 
+      if (!pixelAlreadyRegistered) {
+        fbq('init', CONFIG.pixelId);
+      }
+
+      window[pixelGuardKey] = true;
+    }
+
+    
+    function sessionLeadExists() {
+      try {
+        return sessionStorage.getItem(CONFIG.leadSessionKey) === 'true';
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function saveSessionLead() {
+      try {
+        sessionStorage.setItem(CONFIG.leadSessionKey, 'true');
+      } catch (error) {
+        /* Continue when storage is unavailable. */
+      }
+    }
+
+    function automationDetected() {
+      return navigator.webdriver === true;
+    }
+
+    function handleTelegramClick(event) {
+      event.preventDefault();
+
+      if (navigationStarted) return;
+      navigationStarted = true;
+
+      const timeOnPageMs = Date.now() - pageOpenedAt;
+      const isQualifiedClick =
+        event.isTrusted &&
+        !automationDetected() &&
+        timeOnPageMs >= CONFIG.minimumClickTimeMs;
+
+      if (
+        isQualifiedClick &&
+        !leadTracked &&
+        !sessionLeadExists() &&
+        typeof window.fbq === 'function'
+      ) {
+        fbq('track', 'Lead', {
+          value: 0,
+          currency: 'INR',
+          destination: 'Telegram',
+          time_on_page: Math.round(timeOnPageMs / 1000)
+        });
+
+        leadTracked = true;
+        saveSessionLead();
+      }
+
+      const redirectDelay = isQualifiedClick
+        ? CONFIG.trackedRedirectDelayMs
+        : CONFIG.fastRedirectDelayMs;
+
+      window.setTimeout(() => {
+        window.location.assign(CONFIG.telegramUrl);
+      }, redirectDelay);
+    }
+
+    function initializeTelegramButtons() {
+      const buttons = document.querySelectorAll(
+        '.telegram-join, .join-link, .jnBtn'
+      );
+
+      buttons.forEach((button) => {
+        button.href = CONFIG.telegramUrl;
+        button.addEventListener('click', handleTelegramClick);
+      });
+    }
+
+  
+    loadMEHTAPixel();
+
+    if (document.readyState === 'loading') {
+      document.addEventListener(
+        'DOMContentLoaded',
+        initializeTelegramButtons,
+        { once: true }
+      );
+    } else {
+      initializeTelegramButtons();
+    }
+  })();
+</script>
 </body>
 </html>
